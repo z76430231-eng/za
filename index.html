@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Санитарный герметик TYTAN Professional — Stroyflex</title>
+<style>
+  :root {
+    --bg: #faf6f1;
+    --card-bg: #ffffff;
+    --text: #2b1d15;
+    --muted: #6b5c50;
+    --accent: #c0392b;
+    --border: #ece2d8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: var(--text);
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header .logo {
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+  }
+  header .logo span { color: #e0a96d; }
+  header nav a {
+    color: #f1e9df;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 0.95rem;
+  }
+  header nav a:hover { color: #e0a96d; }
+
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 24px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    margin-bottom: 12px;
+  }
+  .hero p.subtitle {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto 24px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .gallery {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .gallery figure {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .gallery figure:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  }
+  .gallery img {
+    width: 100%;
+    display: block;
+  }
+
+  .cta {
+    max-width: 700px;
+    margin: 16px auto 56px;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .cta a.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 14px 32px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    transition: background 0.15s ease;
+  }
+  .cta a.btn:hover { background: #a8362a; }
+  .cta p { margin-top: 14px; color: var(--muted); font-size: 0.9rem; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Stroy<span>flex</span></div>
+  <nav>
+    <a href="#gallery">Товар</a>
+    <a href="#order">Заказать</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="badge">TYTAN Professional</div>
+  <h1>Санитарный герметик для кухни и ванной</h1>
+  <p class="subtitle">
+    Силиконовый герметик белого цвета — эластичный, влагостойкий,
+    устойчив к плесени и грибку. Для раковин, душевых, ванн, кухонных зон и стыков плитки.
+  </p>
+</section>
+
+<section class="gallery" id="gallery">
+  <figure><img src="1.webp" alt="Санитарный герметик TYTAN Professional — общий вид"></figure>
+  <figure><img src="2.webp" alt="Как использовать герметик"></figure>
+  <figure><img src="3.webp" alt="Где применять герметик"></figure>
+  <figure><img src="4.webp" alt="Характеристики герметика"></figure>
+  <figure><img src="5.webp" alt="Преимущества герметика"></figure>
+  <figure><img src="6.webp" alt="Санитарный герметик TYTAN Professional — детали"></figure>
+</section>
+
+<section class="cta" id="order">
+  <a class="btn" href="#">Заказать оптом</a>
+  <p>Оптовые условия и наличие уточняйте у менеджера Stroyflex.</p>
+</section>
+
+<footer>
+  &copy; 2026 Stroyflex. Все товарные знаки принадлежат их правообладателям.
+</footer>
+
+</body>
+</html>
