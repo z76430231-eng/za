@@ -325,8 +325,9 @@ def main():
         if chat is None:
             chat, seen, summary = find_chat()
             if chat is None:
-                finish("жду группу: бот её не видит (" + summary + "). Добавьте бота в группу "
-                       "и напишите там /start@имя_бота", key)
+                tag = hashlib.sha256((BOT.get("username") or "").lower().encode()).hexdigest()[:8]
+                finish("жду группу: бот её не видит (бот " + tag + ", " + summary + "). "
+                       "Добавьте бота в группу и напишите там /start@имя_бота", key)
             save_chat(chat)
             first = True
             _, chat = guarded(lambda c: send_text(c, GREETING), chat)
