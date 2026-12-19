@@ -211,21 +211,44 @@ def chunks(text, limit=CHUNK):
 # ---------- группа ----------
 
 def find_chat():
-    """Последняя группа, где бот состоит. Возвращает (id, сколько групп видно)."""
+    """Последняя группа, где бот состоит (или канал, где он администратор).
+
+    Возвращает (id, сколько подходящих чатов видно, что бот вообще видит)."""
     alive = {}
-    for upd in call("getUpdates", {"timeout": 0, "limit": 100}) or []:
+    seen = {"private": set(), "group": set(), "channel": set()}
+    updates = call("getUpdates", {"timeout": 0, "limit": 100}) or []
+
+    def note(chat):
+        kind = chat.get("type")
+        kind = "group" if kind in ("group", "supergroup") else kind
+        if kind in seen and chat.get("id") is not None:
+            seen[kind].add(chat["id"])
+        return kind
+
+    for upd in updates:
         member = upd.get("my_chat_member")
         if member:
             chat = member.get("chat") or {}
-            if chat.get("type") in ("group", "supergroup"):
-                status = (member.get("new_chat_member") or {}).get("status", "")
+            kind = note(chat)
+            status = (member.get("new_chat_member") or {}).get("status", "")
+            if kind == "group":
                 alive.pop(chat["id"], None)
                 if status not in ("left", "kicked"):
-                    alive[chat["id"]] = True
+                    alive[chat["id"]] = "group"
+            elif kind == "channel":
+                alive.pop(chat["id"], None)
+                if status == "administrator":
+                    alive[chat["id"]] = "channel"
             continue
-        msg = upd.get("message") or upd.get("edited_message") or {}
+        msg = (upd.get("message") or upd.get("edited_message")
+               or upd.get("channel_post") or upd.get("edited_channel_post") or {})
         chat = msg.get("chat") or {}
-        if chat.get("type") not in ("group", "supergroup"):
+        kind = note(chat)
+        if kind == "channel":
+            alive.pop(chat["id"], None)
+            alive[chat["id"]] = "channel"
+            continue
+        if kind != "group":
             continue
         cid = chat["id"]
         left = msg.get("left_chat_member") or {}
@@ -236,12 +259,15 @@ def find_chat():
         alive.pop(cid, None)
         if moved:
             alive.pop(moved, None)
-            alive[moved] = True
+            alive[moved] = "group"
         else:
-            alive[cid] = True
-    if not alive:
-        return None, 0
-    return list(alive)[-1], len(alive)
+            alive[cid] = "group"
+    summary = (f"обновлений {len(updates)}, личных чатов {len(seen['private'])}, "
+               f"групп {len(seen['group'])}, каналов {len(seen['channel'])}")
+    groups = [c for c, kind in alive.items() if kind == "group"]
+    channels = [c for c, kind in alive.items() if kind == "channel"]
+    pick = groups[-1] if groups else (channels[-1] if channels else None)
+    return pick, len(groups) + len(channels), summary
 
 
 def guarded(action, chat):
@@ -297,9 +323,10 @@ def main():
     chat, first = load_chat(), False
     try:
         if chat is None:
-            chat, seen = find_chat()
+            chat, seen, summary = find_chat()
             if chat is None:
-                finish("жду группу: добавьте бота в группу и напишите там /start@имя_бота", key)
+                finish("жду группу: бот её не видит (" + summary + "). Добавьте бота в группу "
+                       "и напишите там /start@имя_бота", key)
             save_chat(chat)
             first = True
             _, chat = guarded(lambda c: send_text(c, GREETING), chat)
